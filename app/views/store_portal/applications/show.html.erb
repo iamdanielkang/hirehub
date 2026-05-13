@@ -1,0 +1,79 @@
+<%= link_to "← Back to applicants", store_portal_applications_path, class: "text-slate-400 hover:text-cream text-sm" %>
+
+<div class="mt-6 grid md:grid-cols-3 gap-6">
+  <!-- Applicant info -->
+  <div class="md:col-span-1">
+    <div class="v1-card rounded-xl p-5">
+      <div class="w-16 h-16 rounded-full bg-amber-500/20 text-amber-500 flex items-center justify-center font-semibold text-xl mb-4">
+        <%= @application.applicant.first_name[0] %><%= @application.applicant.last_name[0] %>
+      </div>
+      <h2 class="font-display text-xl font-semibold tracking-[-0.02em]"><%= @application.applicant.full_name %></h2>
+      <p class="text-slate-400 text-sm mt-1"><%= @application.applicant.email %></p>
+      <% if @application.applicant.phone.present? %>
+        <p class="text-slate-400 text-sm"><%= @application.applicant.phone %></p>
+      <% end %>
+      <p class="text-slate-500 text-xs mt-2">Applied <%= time_ago_in_words(@application.created_at) %> ago</p>
+
+      <div class="mt-4 pt-4 border-t v1-hairline-soft">
+        <p class="text-slate-500 text-xs mb-1">Store</p>
+        <p class="text-cream text-sm"><%= @application.store.name %></p>
+      </div>
+
+      <div class="mt-4 pt-4 border-t v1-hairline-soft">
+        <p class="text-slate-500 text-xs mb-1">Availability</p>
+        <p class="text-cream text-sm"><%= @application.applicant.availability.humanize %></p>
+      </div>
+
+      <% if @application.applicant.experience_summary.present? %>
+        <div class="mt-4 pt-4 border-t v1-hairline-soft">
+          <p class="text-slate-500 text-xs mb-1">Experience</p>
+          <p class="text-slate-400 text-sm"><%= @application.applicant.experience_summary %></p>
+        </div>
+      <% end %>
+
+      <!-- Status update -->
+      <div id="<%= dom_id(@application, :status) %>" class="mt-4 pt-4 border-t v1-hairline-soft">
+        <p class="text-slate-500 text-xs mb-2">Status</p>
+        <div class="flex flex-wrap gap-2">
+          <% %w[received reviewed shortlisted rejected].each do |status| %>
+            <%= button_to status.humanize,
+              update_status_store_portal_application_path(@application, status: status),
+              method: :patch,
+              class: "text-xs px-3 py-1.5 rounded-lg font-medium #{@application.status == status ? 'bg-amber-500 text-slate-900' : 'bg-slate-700 text-slate-400 hover:bg-slate-600'}" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video -->
+  <div class="md:col-span-2">
+    <div class="v1-card rounded-xl p-5">
+      <h3 class="font-display text-lg font-semibold tracking-[-0.02em] mb-1">Video Introduction</h3>
+      <p class="text-slate-500 text-sm mb-4">Use this to get a quick feel for the applicant before deciding who to contact.</p>
+      <% if @application.applicant.video.attached? %>
+        <video controls class="w-full rounded-lg bg-black" preload="metadata">
+          <source src="<%= url_for(@application.applicant.video) %>">
+          Your browser does not support video playback.
+        </video>
+      <% else %>
+        <div class="text-center py-16 text-slate-500">
+          <p class="text-4xl mb-2">🎥</p>
+          <p>No video submitted</p>
+          <p class="text-sm mt-1">The application still includes contact details, availability, and experience notes.</p>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Notes -->
+    <div class="v1-card rounded-xl p-5 mt-4">
+      <h3 class="font-display text-lg font-semibold tracking-[-0.02em] mb-1">Owner Notes</h3>
+      <p class="text-slate-500 text-sm mb-3">Capture your screening decision or next step for this store.</p>
+      <%= form_with url: update_status_store_portal_application_path(@application), method: :patch, class: "space-y-3" do |f| %>
+        <input type="hidden" name="status" value="<%= @application.status %>">
+        <textarea name="notes" rows="3" class="w-full bg-slate-900/50 rounded-lg px-3 py-2.5 text-cream ring-1 ring-slate-700/20 focus:ring-amber-500/50 focus:outline-none text-sm" placeholder="Add notes about this applicant..."><%= @application.notes %></textarea>
+        <button type="submit" class="v1-tag text-cream px-4 py-2 rounded-md text-sm font-semibold hover:border-amber-500/40 transition-colors">Save Notes</button>
+      <% end %>
+    </div>
+  </div>
+</div>

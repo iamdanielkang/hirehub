@@ -1,0 +1,20 @@
+<div class="max-w-md mx-auto text-center">
+  <h1 class="font-display v1-h2 text-2xl md:text-4xl mb-2">Your application QR code</h1>
+  <p class="text-slate-400 text-sm mb-6">Print this and display it at the counter. Applicants scan it to open <%= @store.name %>'s application form directly.</p>
+
+  <div class="bg-white rounded-2xl p-8 inline-block mb-6">
+    <%= @svg.html_safe %>
+  </div>
+
+  <%= link_to @store.apply_url,
+    @store.apply_url,
+    class: "block text-amber-400 hover:text-amber-300 underline underline-offset-4 text-xs mb-4 break-all",
+    target: "_blank",
+    rel: "noopener" %>
+
+  <p class="text-slate-500 text-xs mb-6">For the POC, this QR link is real. Printing, analytics, and campaign tracking are next-step production features.</p>
+
+  <div class="flex justify-center gap-3">
+    <%= link_to "← Back to applicants", store_portal_applications_path, class: "bg-slate-800 text-cream px-4 py-2 rounded-lg text-sm font-semibold ring-1 ring-slate-700/20" %>
+  </div>
+</div>

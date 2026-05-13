@@ -1,0 +1,44 @@
+<section class="relative pt-8 md:pt-16 pb-16">
+  <div class="absolute inset-0 v1-grid-bg pointer-events-none"></div>
+  <div class="relative max-w-6xl mx-auto px-6">
+    <div class="max-w-3xl">
+      <span class="inline-flex items-center gap-2 v1-eyebrow text-amber-500 mb-5">
+        <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+        Modern retail hiring
+      </span>
+      <h1 class="font-display v1-headline text-5xl md:text-6xl xl:text-[56px]">
+        Hiring made<br>
+        <span class="text-amber-500">simple.</span>
+      </h1>
+      <p class="mt-7 text-lg md:text-xl text-slate-400 leading-relaxed max-w-2xl">
+        Replace the paper resume with a QR code. Job seekers scan, apply, and record a short video — store owners review and hire, all from one platform.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <%= link_to "I'm looking for work", apply_path, class: "bg-cream text-slate-950 px-5 py-3 rounded-md font-semibold hover:bg-cream/90 transition-colors text-center" %>
+        <%= link_to "I'm hiring", new_user_session_path, class: "v1-tag text-cream px-5 py-3 rounded-md font-semibold hover:border-amber-500/40 transition-colors text-center" %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="border-t v1-hairline-soft py-16">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="v1-card rounded-xl p-7">
+        <div class="v1-eyebrow text-amber-500 mb-3">01</div>
+        <h3 class="font-display text-xl font-semibold tracking-[-0.02em] mb-3">Scan & Apply</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Job seekers scan a QR code at any participating store, fill out a quick form, and record a short video intro.</p>
+      </div>
+      <div class="v1-card rounded-xl p-7">
+        <div class="v1-eyebrow text-amber-500 mb-3">02</div>
+        <h3 class="font-display text-xl font-semibold tracking-[-0.02em] mb-3">Video Introductions</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Skip the phone screen. See who candidates really are with a short video before deciding who to bring in.</p>
+      </div>
+      <div class="v1-card rounded-xl p-7">
+        <div class="v1-eyebrow text-amber-500 mb-3">03</div>
+        <h3 class="font-display text-xl font-semibold tracking-[-0.02em] mb-3">Review & Hire</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Store owners browse applicants, watch videos, and shortlist — all from a simple dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>

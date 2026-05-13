@@ -1,0 +1,20 @@
+<div class="text-center py-12 max-w-lg mx-auto">
+  <div class="text-5xl mb-4">🎉</div>
+  <h2 class="font-display v1-h2 text-2xl md:text-4xl mb-2">Application submitted!</h2>
+  <p class="text-slate-400 mb-4">Thanks <%= @applicant.first_name %>. Your details are now ready for these store owners to review:</p>
+
+  <div class="v1-form-card rounded-xl p-4 mb-6 text-left">
+    <ul class="space-y-2">
+      <% @applied_stores.each do |store| %>
+        <li class="flex items-center gap-2 text-cream">
+          <span class="text-amber-500">✓</span>
+          <span><%= store.name %></span>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+
+  <p class="text-slate-500 text-sm mb-6">If you added a video, it will appear alongside your application in each store's review dashboard.</p>
+
+  <%= link_to "Browse more stores", stores_path, class: "bg-cream text-slate-950 px-6 py-3 rounded-md font-semibold hover:bg-cream/90 transition-colors" %>
+</div>

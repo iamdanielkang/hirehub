@@ -1,0 +1,39 @@
+<h1 class="font-display v1-h2 text-2xl md:text-4xl mb-6">Store Settings</h1>
+
+<div class="max-w-lg">
+  <%= form_with model: @store, url: store_portal_store_path(@store), method: :patch, class: "space-y-4" do |f| %>
+    <div>
+      <label class="block text-sm text-slate-400 mb-1">Store name</label>
+      <%= f.text_field :name, class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-2.5 text-cream focus:border-amber-500/50 focus:outline-none" %>
+    </div>
+    <div>
+      <label class="block text-sm text-slate-400 mb-1">Category</label>
+      <%= f.select :category, Store.categories.keys.map { |c| [c.humanize, c] }, {}, class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-2.5 text-cream focus:border-amber-500/50 focus:outline-none" %>
+    </div>
+    <div>
+      <label class="block text-sm text-slate-400 mb-1">Description</label>
+      <%= f.text_area :description, rows: 3, class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-2.5 text-cream focus:border-amber-500/50 focus:outline-none" %>
+    </div>
+    <div>
+      <label class="block text-sm text-slate-400 mb-1">Address</label>
+      <%= f.text_field :address, class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-2.5 text-cream focus:border-amber-500/50 focus:outline-none" %>
+    </div>
+    <div class="grid grid-cols-3 gap-4">
+      <div>
+        <label class="block text-sm text-slate-400 mb-1">Suburb</label>
+        <%= f.text_field :suburb, class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-2.5 text-cream focus:border-amber-500/50 focus:outline-none" %>
+      </div>
+      <div>
+        <label class="block text-sm text-slate-400 mb-1">State</label>
+        <%= f.text_field :state, class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-2.5 text-cream focus:border-amber-500/50 focus:outline-none" %>
+      </div>
+      <div>
+        <label class="block text-sm text-slate-400 mb-1">Postcode</label>
+        <%= f.text_field :postcode, class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-2.5 text-cream focus:border-amber-500/50 focus:outline-none" %>
+      </div>
+    </div>
+    <div>
+      <%= f.submit "Save Changes", class: "bg-cream text-slate-950 px-6 py-3 rounded-md font-semibold hover:bg-cream/90 transition-colors cursor-pointer" %>
+    </div>
+  <% end %>
+</div>

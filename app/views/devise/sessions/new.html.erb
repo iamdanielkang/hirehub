@@ -1,0 +1,79 @@
+<% content_for :title, "Login | HireHub" %>
+
+<section class="relative pt-8 md:pt-14">
+  <div class="absolute inset-0 v1-grid-bg pointer-events-none"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-8 items-start">
+      <div class="max-w-2xl pt-4">
+        <span class="inline-flex items-center gap-2 v1-eyebrow text-amber-500 mb-5">
+          <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+          Demo admin portal
+        </span>
+        <h1 class="font-display v1-headline text-4xl md:text-6xl">
+          Review applicants<br>
+          <span class="text-amber-500">without the paperwork.</span>
+        </h1>
+        <p class="mt-6 text-lg text-slate-400 leading-relaxed">
+          Choose a store owner demo login to view only that store's candidate details, intro videos, and applications.
+        </p>
+
+        <div class="mt-8 space-y-3">
+          <div class="v1-eyebrow text-amber-500 mb-2">Store owner demo logins</div>
+          <% Store.includes(:user).subscribing.order(:name).each do |store| %>
+            <div class="v1-card rounded-xl p-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-cream font-semibold"><%= store.name %></p>
+                <p class="text-xs text-slate-400"><%= store.user.full_name %> · <%= store.user.email %></p>
+                <p class="text-xs text-slate-500">Password: password123</p>
+              </div>
+              <%= button_to "Login", session_path(resource_name), method: :post, params: { user: { email: store.user.email, password: "password123" } }, class: "bg-amber-500 text-slate-950 px-4 py-2 rounded-md text-sm font-semibold hover:bg-amber-400 transition-colors" %>
+            </div>
+          <% end %>
+
+          <div class="pt-3">
+            <div class="v1-eyebrow text-amber-500 mb-2">Super admin placeholder</div>
+            <p class="text-sm text-slate-400">admin@hirehub.com / password123</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-md mx-auto w-full pt-4">
+        <h2 class="font-display v1-h2 text-3xl mb-2">Login</h2>
+        <p class="text-slate-400 mb-6">Use the owner login buttons or enter credentials manually.</p>
+
+        <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+          <div class="space-y-6">
+            <div>
+              <%= f.label :email, class: "block text-sm text-slate-400 mb-2" %>
+              <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-3 text-cream placeholder:text-slate-500 focus:outline-none focus:border-amber-500/40", required: true %>
+            </div>
+
+            <div>
+              <%= f.label :password, class: "block text-sm text-slate-400 mb-2" %>
+              <%= f.password_field :password, autocomplete: "current-password", class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-3 text-cream placeholder:text-slate-500 focus:outline-none focus:border-amber-500/40", required: true %>
+            </div>
+          </div>
+
+          <% if devise_mapping.rememberable? %>
+            <div class="mt-6">
+              <label class="inline-flex items-center gap-3 text-sm text-slate-400 cursor-pointer">
+                <%= f.check_box :remember_me, class: "h-4 w-4 rounded bg-slate-700 border-slate-600 text-amber-500 focus:ring-amber-500" %>
+                <span>Remember me</span>
+              </label>
+            </div>
+          <% end %>
+
+          <div class="mt-8">
+            <%= f.submit "Login", class: "w-full bg-cream text-slate-950 px-6 py-3 rounded-md font-semibold hover:bg-cream/90 transition-colors cursor-pointer" %>
+          </div>
+        <% end %>
+
+        <div class="mt-6 pt-6 text-sm text-slate-400">
+          <p>Looking for work?</p>
+          <%= link_to "Apply as an applicant", apply_path, class: "inline-block mt-2 v1-link text-amber-500 font-semibold" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

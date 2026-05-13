@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html class="h-full" lang="en" data-theme="light">
+  <head>
+    <title><%= content_for(:title) || "HireHub — Store Portal" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <%= stylesheet_link_tag :app, :tailwind, "data-turbo-track": "reload" %>
+    <script>document.documentElement.setAttribute("data-theme","light")</script>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="h-full bg-slate-950 text-cream antialiased">
+    <nav class="border-b v1-hairline-soft bg-slate-950/85 backdrop-blur-md sticky top-0 z-50">
+      <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+        <%= link_to store_portal_root_path, class: "font-display text-lg font-semibold tracking-tight" do %>Hire<span class="text-amber-500">Hub</span><% end %>
+        <div class="flex items-center gap-4 text-sm text-slate-400">
+          <% if current_store %>
+            <%= link_to "Applicants", store_portal_applications_path, class: "v1-link" %>
+            <%= link_to "Store Settings", edit_store_portal_store_path(current_store), class: "v1-link" %>
+            <%= link_to "QR Code", qr_code_store_portal_store_path(current_store), class: "v1-link" %>
+          <% end %>
+          <span class="text-slate-500">|</span>
+          <span class="text-slate-400"><%= current_user.full_name %></span>
+          <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "text-slate-400 hover:text-cream" %>
+        </div>
+      </div>
+    </nav>
+
+    <% if notice.present? %>
+      <div class="max-w-7xl mx-auto px-4 mt-4">
+        <div class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-4 py-3 rounded-lg text-sm"><%= notice %></div>
+      </div>
+    <% end %>
+    <% if alert.present? %>
+      <div class="max-w-7xl mx-auto px-4 mt-4">
+        <div class="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-lg text-sm"><%= alert %></div>
+      </div>
+    <% end %>
+
+    <main class="min-h-screen bg-gradient-hero"><div class="max-w-6xl mx-auto px-6 py-8">
+      <%= yield %>
+    </div></main>
+  </body>
+</html>

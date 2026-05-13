@@ -1,0 +1,36 @@
+<h1 class="font-display v1-h2 text-3xl md:text-5xl mb-6">Admin Dashboard</h1>
+
+<!-- Stats -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+  <% @stats.each do |label, value| %>
+    <div class="v1-card rounded-xl p-5">
+      <p class="text-2xl font-bold text-amber-500"><%= value %></p>
+      <p class="text-slate-500 text-xs"><%= label.to_s.humanize %></p>
+    </div>
+  <% end %>
+</div>
+
+<!-- Recent applications -->
+<h2 class="text-xl font-semibold text-cream mb-4">Recent Applications</h2>
+<div class="v1-card rounded-xl overflow-hidden">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b v1-hairline-soft text-slate-500 text-xs">
+        <th class="text-left px-5 py-3">Applicant</th>
+        <th class="text-left px-5 py-3">Store</th>
+        <th class="text-left px-5 py-3">Status</th>
+        <th class="text-left px-5 py-3">Applied</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @recent_applications.each do |application| %>
+        <tr class="border-b v1-hairline-soft v1-row">
+          <td class="px-5 py-3 text-cream"><%= application.applicant.full_name %></td>
+          <td class="px-5 py-3 text-slate-400"><%= application.store.name %></td>
+          <td class="px-5 py-3"><span class="text-xs px-2 py-1 rounded <%= status_badge_class(application.status) %>"><%= application.status.humanize %></span></td>
+          <td class="px-5 py-3 text-slate-500"><%= time_ago_in_words(application.created_at) %> ago</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

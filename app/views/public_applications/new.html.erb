@@ -1,0 +1,109 @@
+<div class="max-w-lg mx-auto">
+  <h1 class="font-display v1-h2 text-3xl md:text-5xl mb-2">Apply once, reach local stores</h1>
+  <p class="text-slate-400 mb-6">Share your details, choose the stores you like, and optionally add a short intro video so owners can review you faster.</p>
+
+  <div id="application-form">
+    <%= form_with model: @applicant, url: apply_path, class: "space-y-6", data: { controller: "video-recorder application-form", action: "input->application-form#validate change->application-form#validate" } do |f| %>
+      <% if @source_store %>
+        <input type="hidden" name="source_slug" value="<%= @source_store.slug %>">
+      <% end %>
+
+      <% if @applicant.errors.any? %>
+        <div class="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-lg text-sm">
+          <% @applicant.errors.full_messages.each do |msg| %>
+            <p><%= msg %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm text-slate-400 mb-1">First name <span class="text-red-400">*</span></label>
+          <%= f.text_field :first_name, class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-2.5 text-cream focus:border-amber-500/50 focus:outline-none", required: true, data: { application_form_target: "field" } %>
+        </div>
+        <div>
+          <label class="block text-sm text-slate-400 mb-1">Last name <span class="text-red-400">*</span></label>
+          <%= f.text_field :last_name, class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-2.5 text-cream focus:border-amber-500/50 focus:outline-none", required: true, data: { application_form_target: "field" } %>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm text-slate-400 mb-1">Email <span class="text-red-400">*</span></label>
+        <%= f.email_field :email, class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-2.5 text-cream focus:border-amber-500/50 focus:outline-none", required: true, pattern: "[^@\\s]+@[^@\\s]+\\.[^@\\s]+", data: { application_form_target: "field email" } %>
+        <p class="hidden text-red-400 text-xs mt-1" data-application-form-target="emailError">Enter a valid email address.</p>
+      </div>
+
+      <div>
+        <label class="block text-sm text-slate-400 mb-1">Phone <span class="text-red-400">*</span></label>
+        <%= f.phone_field :phone, class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-2.5 text-cream focus:border-amber-500/50 focus:outline-none", required: true, data: { application_form_target: "field" } %>
+      </div>
+
+      <div>
+        <label class="block text-sm text-slate-400 mb-1">Availability <span class="text-red-400">*</span></label>
+        <%= f.select :availability, Applicant.availabilities.keys.map { |a| [a.humanize, a] }, {}, class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-2.5 text-cream focus:border-amber-500/50 focus:outline-none", required: true, data: { application_form_target: "field" } %>
+      </div>
+
+      <div>
+        <label class="block text-sm text-slate-400 mb-1">Tell us about your experience <span class="text-red-400">*</span></label>
+        <%= f.text_area :experience_summary, rows: 3, class: "w-full bg-slate-900/60 border v1-hairline rounded-lg px-3 py-2.5 text-cream focus:border-amber-500/50 focus:outline-none", placeholder: "Brief summary of your work experience...", required: true, data: { application_form_target: "field" } %>
+      </div>
+
+      <!-- Video recording -->
+      <div>
+        <label class="block text-sm text-slate-400 mb-2">Short video intro (optional, recommended)</label>
+        <div class="v1-form-card rounded-xl p-4">
+          <video data-video-recorder-target="preview" class="w-full rounded-lg bg-black mb-3 hidden" playsinline></video>
+          <video data-video-recorder-target="playback" class="w-full rounded-lg bg-black mb-3 hidden" controls></video>
+
+          <div class="flex gap-2">
+            <button type="button" data-action="click->video-recorder#start" data-video-recorder-target="startBtn" class="bg-cream text-slate-950 px-4 py-2 rounded-md text-sm font-semibold hover:bg-cream/90 transition-colors">
+              Start Recording
+            </button>
+            <button type="button" data-action="click->video-recorder#stop" data-video-recorder-target="stopBtn" class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-red-400 hidden">
+              Stop Recording
+            </button>
+            <button type="button" data-action="click->video-recorder#retake" data-video-recorder-target="retakeBtn" class="v1-tag text-cream px-4 py-2 rounded-md text-sm font-semibold hover:border-amber-500/40 transition-colors hidden">
+              Retake
+            </button>
+          </div>
+
+          <div class="mt-4 pt-4 border-t v1-hairline-soft">
+            <%= f.hidden_field :recorded_video_data, data: { video_recorder_target: "recordedVideoData" } %>
+            <%= f.file_field :video,
+              accept: "video/*",
+              class: "hidden",
+              data: { video_recorder_target: "fileInput", action: "change->video-recorder#fileSelected" } %>
+            <div class="flex flex-wrap items-center gap-3">
+              <label for="applicant_video" class="v1-tag text-cream px-4 py-2 rounded-md text-sm font-semibold hover:border-amber-500/40 cursor-pointer transition-colors">
+                Upload a video instead
+              </label>
+              <span data-video-recorder-target="fileName" class="text-sm text-slate-500">No file selected</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">A quick 20–30 second intro is enough for this demo flow.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Store selection -->
+      <div>
+        <label class="block text-sm text-slate-400 mb-2">Choose one or more stores <span class="text-red-400">*</span></label>
+        <div class="space-y-2 max-h-48 overflow-y-auto">
+          <% @stores.each do |store| %>
+            <label class="flex items-center gap-3 v1-tag rounded-lg px-3 py-2.5 cursor-pointer hover:border-amber-500/40 transition-colors">
+              <%= check_box_tag "applicant[store_ids][]", store.id, @selected_store_ids.include?(store.id.to_s), class: "rounded bg-slate-700 border-slate-600 text-amber-500 focus:ring-amber-500", data: { application_form_target: "store" } %>
+              <div>
+                <span class="text-cream text-sm font-medium"><%= store.name %></span>
+                <span class="text-slate-500 text-xs ml-2"><%= store.category.humanize %></span>
+              </div>
+            </label>
+          <% end %>
+        </div>
+      </div>
+
+      <div>
+        <%= f.submit "Submit Application", class: "w-full bg-cream text-slate-950 px-6 py-3 rounded-md font-semibold transition-colors text-lg opacity-40 cursor-not-allowed", disabled: true, data: { application_form_target: "submit" } %>
+        <p class="text-slate-500 text-xs mt-2 text-center" data-application-form-target="submitHelp">Complete required fields and choose at least one store to submit.</p>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<div class="max-w-6xl mx-auto px-6">
+  <div class="mb-10">
+    <span class="v1-eyebrow text-amber-500">Open opportunities</span>
+    <h1 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">Browse Stores</h1>
+  </div>
+
+  <div class="flex flex-wrap gap-2 mb-8">
+    <%= link_to "All", stores_path, class: "px-4 py-2 rounded-full text-sm font-medium #{params[:category].blank? ? 'bg-cream text-slate-950' : 'v1-tag text-slate-400 hover:border-amber-500/40'}" %>
+    <%= link_to "Retail", stores_path(category: :retail), class: "px-4 py-2 rounded-full text-sm font-medium #{params[:category] == 'retail' ? 'bg-cream text-slate-950' : 'v1-tag text-slate-400 hover:border-amber-500/40'}" %>
+    <%= link_to "Hospitality", stores_path(category: :hospitality), class: "px-4 py-2 rounded-full text-sm font-medium #{params[:category] == 'hospitality' ? 'bg-cream text-slate-950' : 'v1-tag text-slate-400 hover:border-amber-500/40'}" %>
+  </div>
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <% @stores.each do |store| %>
+      <div class="v1-card rounded-xl p-7">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <h3 class="font-display text-xl font-semibold tracking-[-0.02em]"><%= store.name %></h3>
+          <span class="v1-eyebrow text-amber-500"><%= store.category.humanize %></span>
+        </div>
+        <% if store.address.present? %>
+          <p class="text-slate-500 text-sm mb-3"><%= [store.address, store.suburb, store.state].compact_blank.join(", ") %></p>
+        <% end %>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5"><%= truncate(store.description, length: 120) %></p>
+        <%= link_to "Apply here", apply_to_store_path(store.slug), class: "inline-flex bg-cream text-slate-950 px-4 py-2 rounded-md text-sm font-semibold hover:bg-cream/90 transition-colors" %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @stores.empty? %>
+    <div class="text-center py-12 text-slate-500">No stores found.</div>
+  <% end %>
+</div>
